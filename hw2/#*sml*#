@@ -1,0 +1,1079 @@
+Standard ML of New Jersey v110.79 [built: Mon Apr 22 10:14:55 2024]
+- use "hw2.test.sml";
+[opening hw2.test.sml]
+[opening hw2.sml]
+[autoloading]
+[library $SMLNJ-BASIS/basis.cm is stable]
+[library $SMLNJ-BASIS/(basis.cm):basis-common.cm is stable]
+[library $SMLNJ-LIB/Util/smlnj-lib.cm is stable]
+[autoloading done]
+datatype json
+  = Array of json list
+  | False
+  | Null
+  | Num of real
+  | Object of (string * json) list
+  | String of string
+  | True
+val json_pi = Num 3.14159 : json
+val json_hello = String "hello" : json
+val json_false = False : json
+val json_array = Array [Num 1.0,String "world",Null] : json
+val json_obj = Object [("foo",Num 3.14159),("bar",Array [#,#,#]),("ok",True)]
+  : json
+val dedup = fn : string list -> string list
+val strcmp = fn : string * string -> order
+val int_to_real = fn : int -> real
+val real_abs = fn : real -> real
+val real_to_string = fn : real -> string
+val real_is_negative = fn : real -> bool
+[autoloading]
+[library $smlnj/compiler/current.cm is stable]
+[library $smlnj/compiler/x86.cm is stable]
+[library $smlnj/viscomp/core.cm is stable]
+[library $smlnj/viscomp/basics.cm is stable]
+[library $smlnj/viscomp/elabdata.cm is stable]
+[library $smlnj/viscomp/elaborate.cm is stable]
+[library $smlnj/MLRISC/Lib.cm is stable]
+[library $SMLNJ-MLRISC/Lib.cm is stable]
+[library $smlnj/smlnj-lib/pp-lib.cm is stable]
+[library $SMLNJ-LIB/PP/pp-lib.cm is stable]
+[library $html-lib.cm(=$SMLNJ-LIB/HTML)/html-lib.cm is stable]
+[library $smlnj/viscomp/debugprof.cm is stable]
+[library $smlnj/MLRISC/Control.cm is stable]
+[library $SMLNJ-MLRISC/Control.cm is stable]
+[library $controls-lib.cm(=$SMLNJ-LIB/Controls)/controls-lib.cm is stable]
+[library $smlnj/smlnj-lib/controls-lib.cm is stable]
+[autoloading done]
+val it = () : unit
+val it = () : unit
+[opening parsed_small_police.sml]
+val small_incident_reports = Array [Object #,Object #,Object #,...] : json
+val it = () : unit
+[opening parsed_medium_police.sml]
+val medium_incident_reports = Array [Object #,Object #,Object #,...] : json
+val it = () : unit
+val it = () : unit
+val it = () : unit
+[autoloading]
+[autoloading done]
+hw2.sml:155.33-155.95 Error: operator and operand don't agree [tycon mismatch]
+  operator domain: ('Z * json) list * bool
+  operand:         json list * bool
+  in expression:
+    helper (xs,acc andalso (recursive_no_field_repeats (Object l')))
+hw2.sml:153.6-159.36 Error: types of rules don't agree [tycon mismatch]
+  earlier rule(s): ('Z * json) list -> 'Y
+  this rule: json list -> _
+  in rule:
+    :: (Object l',xs) =>
+      helper (xs,acc andalso (recursive_no_field_repeats (Object l')))
+hw2.sml:157.33-157.94 Error: operator and operand don't agree [tycon mismatch]
+  operator domain: ('Z * json) list * bool
+  operand:         json list * bool
+  in expression:
+    helper (xs,acc andalso (recursive_no_field_repeats (Array l')))
+hw2.sml:153.6-159.36 Error: types of rules don't agree [tycon mismatch]
+  earlier rule(s): ('Z * json) list -> 'Y
+  this rule: json list -> _
+  in rule:
+    :: (Array l',xs) =>
+      helper (xs,acc andalso (recursive_no_field_repeats (Array l')))
+hw2.sml:163.24-163.40 Error: operator and operand don't agree [tycon mismatch]
+  operator domain: ('Z * json) list * bool
+  operand:         json list * bool
+  in expression:
+    helper (xs,true)
+
+uncaught exception Error
+  raised at: ../compiler/TopLevel/interact/evalloop.sml:66.19-66.27
+             ../compiler/TopLevel/interact/evalloop.sml:44.55
+             ../compiler/TopLevel/interact/evalloop.sml:292.17-292.20
+- 
+
+Process sml finished
+Standard ML of New Jersey v110.79 [built: Mon Apr 22 10:14:55 2024]
+- use "hw2.test.sml";
+[opening hw2.test.sml]
+[opening hw2.sml]
+[autoloading]
+[library $SMLNJ-BASIS/basis.cm is stable]
+[library $SMLNJ-BASIS/(basis.cm):basis-common.cm is stable]
+[library $SMLNJ-LIB/Util/smlnj-lib.cm is stable]
+[autoloading done]
+datatype json
+  = Array of json list
+  | False
+  | Null
+  | Num of real
+  | Object of (string * json) list
+  | String of string
+  | True
+val json_pi = Num 3.14159 : json
+val json_hello = String "hello" : json
+val json_false = False : json
+val json_array = Array [Num 1.0,String "world",Null] : json
+val json_obj = Object [("foo",Num 3.14159),("bar",Array [#,#,#]),("ok",True)]
+  : json
+val dedup = fn : string list -> string list
+val strcmp = fn : string * string -> order
+val int_to_real = fn : int -> real
+val real_abs = fn : real -> real
+val real_to_string = fn : real -> string
+val real_is_negative = fn : real -> bool
+[autoloading]
+[library $smlnj/compiler/current.cm is stable]
+[library $smlnj/compiler/x86.cm is stable]
+[library $smlnj/viscomp/core.cm is stable]
+[library $smlnj/viscomp/basics.cm is stable]
+[library $smlnj/viscomp/elabdata.cm is stable]
+[library $smlnj/viscomp/elaborate.cm is stable]
+[library $smlnj/MLRISC/Lib.cm is stable]
+[library $SMLNJ-MLRISC/Lib.cm is stable]
+[library $smlnj/smlnj-lib/pp-lib.cm is stable]
+[library $SMLNJ-LIB/PP/pp-lib.cm is stable]
+[library $html-lib.cm(=$SMLNJ-LIB/HTML)/html-lib.cm is stable]
+[library $smlnj/viscomp/debugprof.cm is stable]
+[library $smlnj/MLRISC/Control.cm is stable]
+[library $SMLNJ-MLRISC/Control.cm is stable]
+[library $controls-lib.cm(=$SMLNJ-LIB/Controls)/controls-lib.cm is stable]
+[library $smlnj/smlnj-lib/controls-lib.cm is stable]
+[autoloading done]
+val it = () : unit
+val it = () : unit
+[opening parsed_small_police.sml]
+val small_incident_reports = Array [Object #,Object #,Object #,...] : json
+val it = () : unit
+[opening parsed_medium_police.sml]
+val medium_incident_reports = Array [Object #,Object #,Object #,...] : json
+val it = () : unit
+val it = () : unit
+val it = () : unit
+[autoloading]
+[autoloading done]
+hw2.sml:156.6-158.14 Warning: match nonexhaustive
+          Object ls :: ls' => ...
+          nil => ...
+  
+hw2.sml:107.29 Warning: calling polyEqual
+val make_silly_json = fn : int -> json
+val assoc = fn : ''a * (''a * 'b) list -> 'b option
+val dot = fn : json * string -> json option
+val one_fields = fn : json -> string list
+val no_repeats = fn : string list -> bool
+val recursive_no_field_repeats = fn : json -> bool
+val it = () : unit
+val it = () : unit
+val it = () : unit
+val it = () : unit
+val it = () : unit
+hw2.test.sml:25.31 Warning: calling polyEqual
+val epsilon = 0.0001 : real
+val check_real = fn : real * real -> bool
+val test1 = true : bool
+val test2 = true : bool
+val test20 = true : bool
+val test21 = true : bool
+val test3 = true : bool
+val test4 = true : bool
+val test5 = true : bool
+val nest =
+  Array
+    [Object [],
+     Object [("a",True),("b",Object [("foo",True),("foo",True)]),("c",True)],
+     Object []] : json
+val test6 = true : bool
+val it = () : unit
+- 
+
+Process sml finished
+Standard ML of New Jersey v110.79 [built: Mon Apr 22 10:14:55 2024]
+- use "hw2.test.sml";
+[opening hw2.test.sml]
+[opening hw2.sml]
+[autoloading]
+[library $SMLNJ-BASIS/basis.cm is stable]
+[library $SMLNJ-BASIS/(basis.cm):basis-common.cm is stable]
+[library $SMLNJ-LIB/Util/smlnj-lib.cm is stable]
+[autoloading done]
+datatype json
+  = Array of json list
+  | False
+  | Null
+  | Num of real
+  | Object of (string * json) list
+  | String of string
+  | True
+val json_pi = Num 3.14159 : json
+val json_hello = String "hello" : json
+val json_false = False : json
+val json_array = Array [Num 1.0,String "world",Null] : json
+val json_obj = Object [("foo",Num 3.14159),("bar",Array [#,#,#]),("ok",True)]
+  : json
+val dedup = fn : string list -> string list
+val strcmp = fn : string * string -> order
+val int_to_real = fn : int -> real
+val real_abs = fn : real -> real
+val real_to_string = fn : real -> string
+val real_is_negative = fn : real -> bool
+[autoloading]
+[library $smlnj/compiler/current.cm is stable]
+[library $smlnj/compiler/x86.cm is stable]
+[library $smlnj/viscomp/core.cm is stable]
+[library $smlnj/viscomp/basics.cm is stable]
+[library $smlnj/viscomp/elabdata.cm is stable]
+[library $smlnj/viscomp/elaborate.cm is stable]
+[library $smlnj/MLRISC/Lib.cm is stable]
+[library $SMLNJ-MLRISC/Lib.cm is stable]
+[library $smlnj/smlnj-lib/pp-lib.cm is stable]
+[library $SMLNJ-LIB/PP/pp-lib.cm is stable]
+[library $html-lib.cm(=$SMLNJ-LIB/HTML)/html-lib.cm is stable]
+[library $smlnj/viscomp/debugprof.cm is stable]
+[library $smlnj/MLRISC/Control.cm is stable]
+[library $SMLNJ-MLRISC/Control.cm is stable]
+[library $controls-lib.cm(=$SMLNJ-LIB/Controls)/controls-lib.cm is stable]
+[library $smlnj/smlnj-lib/controls-lib.cm is stable]
+[autoloading done]
+val it = () : unit
+val it = () : unit
+[opening parsed_small_police.sml]
+val small_incident_reports = Array [Object #,Object #,Object #,...] : json
+val it = () : unit
+[opening parsed_medium_police.sml]
+val medium_incident_reports = Array [Object #,Object #,Object #,...] : json
+val it = () : unit
+val it = () : unit
+val it = () : unit
+hw2.sml:174.9 Error: syntax error: inserting  VAL
+hw2.sml:220.2 Error: syntax error: inserting  IN ID END
+
+uncaught exception Compile [Compile: "syntax error"]
+  raised at: ../compiler/Parse/main/smlfile.sml:15.24-15.46
+             ../compiler/TopLevel/interact/evalloop.sml:44.55
+             ../compiler/TopLevel/interact/evalloop.sml:292.17-292.20
+- use "hw2.test.sml";
+[opening hw2.test.sml]
+[opening hw2.sml]
+datatype json
+  = Array of json list
+  | False
+  | Null
+  | Num of real
+  | Object of (string * json) list
+  | String of string
+  | True
+val json_pi = Num 3.14159 : json
+val json_hello = String "hello" : json
+val json_false = False : json
+val json_array = Array [Num 1.0,String "world",Null] : json
+val json_obj =
+  Object
+    [("foo",Num 3.14159),("bar",Array [Num 1.0,String "world",Null]),
+     ("ok",True)] : json
+val dedup = fn : string list -> string list
+val strcmp = fn : string * string -> order
+val int_to_real = fn : int -> real
+val real_abs = fn : real -> real
+val real_to_string = fn : real -> string
+val real_is_negative = fn : real -> bool
+val it = () : unit
+val it = () : unit
+[opening parsed_small_police.sml]
+val small_incident_reports = Array [Object #,Object #,Object #,...] : json
+val it = () : unit
+[opening parsed_medium_police.sml]
+val medium_incident_reports = Array [Object #,Object #,Object #,...] : json
+val it = () : unit
+val it = () : unit
+val it = () : unit
+hw2.sml:174.9 Error: syntax error: inserting  VAL
+
+uncaught exception Compile [Compile: "syntax error"]
+  raised at: ../compiler/Parse/main/smlfile.sml:15.24-15.46
+             ../compiler/TopLevel/interact/evalloop.sml:44.55
+             ../compiler/TopLevel/interact/evalloop.sml:292.17-292.20
+- 
+
+Process sml finished
+Standard ML of New Jersey v110.79 [built: Mon Apr 22 10:14:55 2024]
+- use "hw2.test.sml";
+[opening hw2.test.sml]
+[opening hw2.sml]
+[autoloading]
+[library $SMLNJ-BASIS/basis.cm is stable]
+[library $SMLNJ-BASIS/(basis.cm):basis-common.cm is stable]
+[library $SMLNJ-LIB/Util/smlnj-lib.cm is stable]
+[autoloading done]
+datatype json
+  = Array of json list
+  | False
+  | Null
+  | Num of real
+  | Object of (string * json) list
+  | String of string
+  | True
+val json_pi = Num 3.14159 : json
+val json_hello = String "hello" : json
+val json_false = False : json
+val json_array = Array [Num 1.0,String "world",Null] : json
+val json_obj = Object [("foo",Num 3.14159),("bar",Array [#,#,#]),("ok",True)]
+  : json
+val dedup = fn : string list -> string list
+val strcmp = fn : string * string -> order
+val int_to_real = fn : int -> real
+val real_abs = fn : real -> real
+val real_to_string = fn : real -> string
+val real_is_negative = fn : real -> bool
+[autoloading]
+[library $smlnj/compiler/current.cm is stable]
+[library $smlnj/compiler/x86.cm is stable]
+[library $smlnj/viscomp/core.cm is stable]
+[library $smlnj/viscomp/basics.cm is stable]
+[library $smlnj/viscomp/elabdata.cm is stable]
+[library $smlnj/viscomp/elaborate.cm is stable]
+[library $smlnj/MLRISC/Lib.cm is stable]
+[library $SMLNJ-MLRISC/Lib.cm is stable]
+[library $smlnj/smlnj-lib/pp-lib.cm is stable]
+[library $SMLNJ-LIB/PP/pp-lib.cm is stable]
+[library $html-lib.cm(=$SMLNJ-LIB/HTML)/html-lib.cm is stable]
+[library $smlnj/viscomp/debugprof.cm is stable]
+[library $smlnj/MLRISC/Control.cm is stable]
+[library $SMLNJ-MLRISC/Control.cm is stable]
+[library $controls-lib.cm(=$SMLNJ-LIB/Controls)/controls-lib.cm is stable]
+[library $smlnj/smlnj-lib/controls-lib.cm is stable]
+[autoloading done]
+val it = () : unit
+val it = () : unit
+[opening parsed_small_police.sml]
+val small_incident_reports = Array [Object #,Object #,Object #,...] : json
+val it = () : unit
+[opening parsed_medium_police.sml]
+val medium_incident_reports = Array [Object #,Object #,Object #,...] : json
+val it = () : unit
+val it = () : unit
+val it = () : unit
+[autoloading]
+[autoloading done]
+hw2.sml:186.22-188.29 Error: match redundant
+          (l',i) => ...
+    -->   _ => ...
+  
+hw2.sml:156.6-158.14 Warning: match nonexhaustive
+          Object ls :: ls' => ...
+          nil => ...
+  
+hw2.sml:107.29 Warning: calling polyEqual
+
+uncaught exception Error
+  raised at: ../compiler/FLINT/trans/translate.sml:1735.13-1735.21
+             ../compiler/Basics/stats/stats.sml:198.40
+             ../compiler/TopLevel/interact/evalloop.sml:44.55
+             ../compiler/TopLevel/interact/evalloop.sml:292.17-292.20
+- 
+
+Process sml finished
+Standard ML of New Jersey v110.79 [built: Mon Apr 22 10:14:55 2024]
+- use "hw2.test.sml";
+[opening hw2.test.sml]
+[opening hw2.sml]
+[autoloading]
+[library $SMLNJ-BASIS/basis.cm is stable]
+[library $SMLNJ-BASIS/(basis.cm):basis-common.cm is stable]
+[library $SMLNJ-LIB/Util/smlnj-lib.cm is stable]
+[autoloading done]
+datatype json
+  = Array of json list
+  | False
+  | Null
+  | Num of real
+  | Object of (string * json) list
+  | String of string
+  | True
+val json_pi = Num 3.14159 : json
+val json_hello = String "hello" : json
+val json_false = False : json
+val json_array = Array [Num 1.0,String "world",Null] : json
+val json_obj = Object [("foo",Num 3.14159),("bar",Array [#,#,#]),("ok",True)]
+  : json
+val dedup = fn : string list -> string list
+val strcmp = fn : string * string -> order
+val int_to_real = fn : int -> real
+val real_abs = fn : real -> real
+val real_to_string = fn : real -> string
+val real_is_negative = fn : real -> bool
+[autoloading]
+[library $smlnj/compiler/current.cm is stable]
+[library $smlnj/compiler/x86.cm is stable]
+[library $smlnj/viscomp/core.cm is stable]
+[library $smlnj/viscomp/basics.cm is stable]
+[library $smlnj/viscomp/elabdata.cm is stable]
+[library $smlnj/viscomp/elaborate.cm is stable]
+[library $smlnj/MLRISC/Lib.cm is stable]
+[library $SMLNJ-MLRISC/Lib.cm is stable]
+[library $smlnj/smlnj-lib/pp-lib.cm is stable]
+[library $SMLNJ-LIB/PP/pp-lib.cm is stable]
+[library $html-lib.cm(=$SMLNJ-LIB/HTML)/html-lib.cm is stable]
+[library $smlnj/viscomp/debugprof.cm is stable]
+[library $smlnj/MLRISC/Control.cm is stable]
+[library $SMLNJ-MLRISC/Control.cm is stable]
+[library $controls-lib.cm(=$SMLNJ-LIB/Controls)/controls-lib.cm is stable]
+[library $smlnj/smlnj-lib/controls-lib.cm is stable]
+[autoloading done]
+val it = () : unit
+val it = () : unit
+[opening parsed_small_police.sml]
+val small_incident_reports = Array [Object #,Object #,Object #,...] : json
+val it = () : unit
+[opening parsed_medium_police.sml]
+val medium_incident_reports = Array [Object #,Object #,Object #,...] : json
+val it = () : unit
+val it = () : unit
+val it = () : unit
+[autoloading]
+[autoloading done]
+hw2.sml:186.22-188.35 Error: match redundant
+          (l',i) => ...
+    -->   (_,i) => ...
+  
+hw2.sml:156.6-158.14 Warning: match nonexhaustive
+          Object ls :: ls' => ...
+          nil => ...
+  
+hw2.sml:107.29 Warning: calling polyEqual
+
+uncaught exception Error
+  raised at: ../compiler/FLINT/trans/translate.sml:1735.13-1735.21
+             ../compiler/Basics/stats/stats.sml:198.40
+             ../compiler/TopLevel/interact/evalloop.sml:44.55
+             ../compiler/TopLevel/interact/evalloop.sml:292.17-292.20
+- 
+
+Process sml finished
+Standard ML of New Jersey v110.79 [built: Mon Apr 22 10:14:55 2024]
+- use "hw2.test.sml";
+[opening hw2.test.sml]
+[opening hw2.sml]
+[autoloading]
+[library $SMLNJ-BASIS/basis.cm is stable]
+[library $SMLNJ-BASIS/(basis.cm):basis-common.cm is stable]
+[library $SMLNJ-LIB/Util/smlnj-lib.cm is stable]
+[autoloading done]
+datatype json
+  = Array of json list
+  | False
+  | Null
+  | Num of real
+  | Object of (string * json) list
+  | String of string
+  | True
+val json_pi = Num 3.14159 : json
+val json_hello = String "hello" : json
+val json_false = False : json
+val json_array = Array [Num 1.0,String "world",Null] : json
+val json_obj = Object [("foo",Num 3.14159),("bar",Array [#,#,#]),("ok",True)]
+  : json
+val dedup = fn : string list -> string list
+val strcmp = fn : string * string -> order
+val int_to_real = fn : int -> real
+val real_abs = fn : real -> real
+val real_to_string = fn : real -> string
+val real_is_negative = fn : real -> bool
+[autoloading]
+[library $smlnj/compiler/current.cm is stable]
+[library $smlnj/compiler/x86.cm is stable]
+[library $smlnj/viscomp/core.cm is stable]
+[library $smlnj/viscomp/basics.cm is stable]
+[library $smlnj/viscomp/elabdata.cm is stable]
+[library $smlnj/viscomp/elaborate.cm is stable]
+[library $smlnj/MLRISC/Lib.cm is stable]
+[library $SMLNJ-MLRISC/Lib.cm is stable]
+[library $smlnj/smlnj-lib/pp-lib.cm is stable]
+[library $SMLNJ-LIB/PP/pp-lib.cm is stable]
+[library $html-lib.cm(=$SMLNJ-LIB/HTML)/html-lib.cm is stable]
+[library $smlnj/viscomp/debugprof.cm is stable]
+[library $smlnj/MLRISC/Control.cm is stable]
+[library $SMLNJ-MLRISC/Control.cm is stable]
+[library $controls-lib.cm(=$SMLNJ-LIB/Controls)/controls-lib.cm is stable]
+[library $smlnj/smlnj-lib/controls-lib.cm is stable]
+[autoloading done]
+val it = () : unit
+val it = () : unit
+[opening parsed_small_police.sml]
+val small_incident_reports = Array [Object #,Object #,Object #,...] : json
+val it = () : unit
+[opening parsed_medium_police.sml]
+val medium_incident_reports = Array [Object #,Object #,Object #,...] : json
+val it = () : unit
+val it = () : unit
+val it = () : unit
+[autoloading]
+[autoloading done]
+hw2.sml:186.22-188.37 Error: match redundant
+          (l',i) => ...
+    -->   (l'',j) => ...
+  
+hw2.sml:156.6-158.14 Warning: match nonexhaustive
+          Object ls :: ls' => ...
+          nil => ...
+  
+hw2.sml:107.29 Warning: calling polyEqual
+
+uncaught exception Error
+  raised at: ../compiler/FLINT/trans/translate.sml:1735.13-1735.21
+             ../compiler/Basics/stats/stats.sml:198.40
+             ../compiler/TopLevel/interact/evalloop.sml:44.55
+             ../compiler/TopLevel/interact/evalloop.sml:292.17-292.20
+- 
+
+Process sml finished
+Standard ML of New Jersey v110.79 [built: Mon Apr 22 10:14:55 2024]
+- use "hw2.test.sml";
+[opening hw2.test.sml]
+[opening hw2.sml]
+[autoloading]
+[library $SMLNJ-BASIS/basis.cm is stable]
+[library $SMLNJ-BASIS/(basis.cm):basis-common.cm is stable]
+[library $SMLNJ-LIB/Util/smlnj-lib.cm is stable]
+[autoloading done]
+datatype json
+  = Array of json list
+  | False
+  | Null
+  | Num of real
+  | Object of (string * json) list
+  | String of string
+  | True
+val json_pi = Num 3.14159 : json
+val json_hello = String "hello" : json
+val json_false = False : json
+val json_array = Array [Num 1.0,String "world",Null] : json
+val json_obj = Object [("foo",Num 3.14159),("bar",Array [#,#,#]),("ok",True)]
+  : json
+val dedup = fn : string list -> string list
+val strcmp = fn : string * string -> order
+val int_to_real = fn : int -> real
+val real_abs = fn : real -> real
+val real_to_string = fn : real -> string
+val real_is_negative = fn : real -> bool
+[autoloading]
+[library $smlnj/compiler/current.cm is stable]
+[library $smlnj/compiler/x86.cm is stable]
+[library $smlnj/viscomp/core.cm is stable]
+[library $smlnj/viscomp/basics.cm is stable]
+[library $smlnj/viscomp/elabdata.cm is stable]
+[library $smlnj/viscomp/elaborate.cm is stable]
+[library $smlnj/MLRISC/Lib.cm is stable]
+[library $SMLNJ-MLRISC/Lib.cm is stable]
+[library $smlnj/smlnj-lib/pp-lib.cm is stable]
+[library $SMLNJ-LIB/PP/pp-lib.cm is stable]
+[library $html-lib.cm(=$SMLNJ-LIB/HTML)/html-lib.cm is stable]
+[library $smlnj/viscomp/debugprof.cm is stable]
+[library $smlnj/MLRISC/Control.cm is stable]
+[library $SMLNJ-MLRISC/Control.cm is stable]
+[library $controls-lib.cm(=$SMLNJ-LIB/Controls)/controls-lib.cm is stable]
+[library $smlnj/smlnj-lib/controls-lib.cm is stable]
+[autoloading done]
+val it = () : unit
+val it = () : unit
+[opening parsed_small_police.sml]
+val small_incident_reports = Array [Object #,Object #,Object #,...] : json
+val it = () : unit
+[opening parsed_medium_police.sml]
+val medium_incident_reports = Array [Object #,Object #,Object #,...] : json
+val it = () : unit
+val it = () : unit
+val it = () : unit
+[autoloading]
+[autoloading done]
+hw2.sml:186.22-188.41 Error: match redundant
+          (l',i) => ...
+    -->   _ => ...
+  
+hw2.sml:156.6-158.14 Warning: match nonexhaustive
+          Object ls :: ls' => ...
+          nil => ...
+  
+hw2.sml:107.29 Warning: calling polyEqual
+
+uncaught exception Error
+  raised at: ../compiler/FLINT/trans/translate.sml:1735.13-1735.21
+             ../compiler/Basics/stats/stats.sml:198.40
+             ../compiler/TopLevel/interact/evalloop.sml:44.55
+             ../compiler/TopLevel/interact/evalloop.sml:292.17-292.20
+- 
+
+Process sml finished
+Standard ML of New Jersey v110.79 [built: Mon Apr 22 10:14:55 2024]
+- use "hw2.test.sml";
+[opening hw2.test.sml]
+[opening hw2.sml]
+[autoloading]
+[library $SMLNJ-BASIS/basis.cm is stable]
+[library $SMLNJ-BASIS/(basis.cm):basis-common.cm is stable]
+[library $SMLNJ-LIB/Util/smlnj-lib.cm is stable]
+[autoloading done]
+datatype json
+  = Array of json list
+  | False
+  | Null
+  | Num of real
+  | Object of (string * json) list
+  | String of string
+  | True
+val json_pi = Num 3.14159 : json
+val json_hello = String "hello" : json
+val json_false = False : json
+val json_array = Array [Num 1.0,String "world",Null] : json
+val json_obj = Object [("foo",Num 3.14159),("bar",Array [#,#,#]),("ok",True)]
+  : json
+val dedup = fn : string list -> string list
+val strcmp = fn : string * string -> order
+val int_to_real = fn : int -> real
+val real_abs = fn : real -> real
+val real_to_string = fn : real -> string
+val real_is_negative = fn : real -> bool
+[autoloading]
+[library $smlnj/compiler/current.cm is stable]
+[library $smlnj/compiler/x86.cm is stable]
+[library $smlnj/viscomp/core.cm is stable]
+[library $smlnj/viscomp/basics.cm is stable]
+[library $smlnj/viscomp/elabdata.cm is stable]
+[library $smlnj/viscomp/elaborate.cm is stable]
+[library $smlnj/MLRISC/Lib.cm is stable]
+[library $SMLNJ-MLRISC/Lib.cm is stable]
+[library $smlnj/smlnj-lib/pp-lib.cm is stable]
+[library $SMLNJ-LIB/PP/pp-lib.cm is stable]
+[library $html-lib.cm(=$SMLNJ-LIB/HTML)/html-lib.cm is stable]
+[library $smlnj/viscomp/debugprof.cm is stable]
+[library $smlnj/MLRISC/Control.cm is stable]
+[library $SMLNJ-MLRISC/Control.cm is stable]
+[library $controls-lib.cm(=$SMLNJ-LIB/Controls)/controls-lib.cm is stable]
+[library $smlnj/smlnj-lib/controls-lib.cm is stable]
+[autoloading done]
+val it = () : unit
+val it = () : unit
+[opening parsed_small_police.sml]
+val small_incident_reports = Array [Object #,Object #,Object #,...] : json
+val it = () : unit
+[opening parsed_medium_police.sml]
+val medium_incident_reports = Array [Object #,Object #,Object #,...] : json
+val it = () : unit
+val it = () : unit
+val it = () : unit
+[autoloading]
+[autoloading done]
+hw2.sml:156.6-158.14 Warning: match nonexhaustive
+          Object ls :: ls' => ...
+          nil => ...
+  
+hw2.sml:107.29 Warning: calling polyEqual
+val make_silly_json = fn : int -> json
+val assoc = fn : ''a * (''a * 'b) list -> 'b option
+val dot = fn : json * string -> json option
+val one_fields = fn : json -> string list
+val no_repeats = fn : string list -> bool
+val recursive_no_field_repeats = fn : json -> bool
+val count_occurences = fn : string list * exn -> (string * int) list
+val it = () : unit
+val it = () : unit
+val it = () : unit
+val it = () : unit
+val it = () : unit
+hw2.test.sml:25.31 Warning: calling polyEqual
+val epsilon = 0.0001 : real
+val check_real = fn : real * real -> bool
+val test1 = true : bool
+val test2 = true : bool
+val test20 = true : bool
+val test21 = true : bool
+val test3 = true : bool
+val test4 = true : bool
+val test5 = true : bool
+val nest =
+  Array
+    [Object [],
+     Object [("a",True),("b",Object [("foo",True),("foo",True)]),("c",True)],
+     Object []] : json
+val test6 = true : bool
+val it = () : unit
+- 
+
+Process sml finished
+Standard ML of New Jersey v110.79 [built: Mon Apr 22 10:14:55 2024]
+- use "hw2.test.sml";
+[opening hw2.test.sml]
+[opening hw2.sml]
+[autoloading]
+[library $SMLNJ-BASIS/basis.cm is stable]
+[library $SMLNJ-BASIS/(basis.cm):basis-common.cm is stable]
+[library $SMLNJ-LIB/Util/smlnj-lib.cm is stable]
+[autoloading done]
+datatype json
+  = Array of json list
+  | False
+  | Null
+  | Num of real
+  | Object of (string * json) list
+  | String of string
+  | True
+val json_pi = Num 3.14159 : json
+val json_hello = String "hello" : json
+val json_false = False : json
+val json_array = Array [Num 1.0,String "world",Null] : json
+val json_obj = Object [("foo",Num 3.14159),("bar",Array [#,#,#]),("ok",True)]
+  : json
+val dedup = fn : string list -> string list
+val strcmp = fn : string * string -> order
+val int_to_real = fn : int -> real
+val real_abs = fn : real -> real
+val real_to_string = fn : real -> string
+val real_is_negative = fn : real -> bool
+[autoloading]
+[library $smlnj/compiler/current.cm is stable]
+[library $smlnj/compiler/x86.cm is stable]
+[library $smlnj/viscomp/core.cm is stable]
+[library $smlnj/viscomp/basics.cm is stable]
+[library $smlnj/viscomp/elabdata.cm is stable]
+[library $smlnj/viscomp/elaborate.cm is stable]
+[library $smlnj/MLRISC/Lib.cm is stable]
+[library $SMLNJ-MLRISC/Lib.cm is stable]
+[library $smlnj/smlnj-lib/pp-lib.cm is stable]
+[library $SMLNJ-LIB/PP/pp-lib.cm is stable]
+[library $html-lib.cm(=$SMLNJ-LIB/HTML)/html-lib.cm is stable]
+[library $smlnj/viscomp/debugprof.cm is stable]
+[library $smlnj/MLRISC/Control.cm is stable]
+[library $SMLNJ-MLRISC/Control.cm is stable]
+[library $controls-lib.cm(=$SMLNJ-LIB/Controls)/controls-lib.cm is stable]
+[library $smlnj/smlnj-lib/controls-lib.cm is stable]
+[autoloading done]
+val it = () : unit
+val it = () : unit
+[opening parsed_small_police.sml]
+val small_incident_reports = Array [Object #,Object #,Object #,...] : json
+val it = () : unit
+[opening parsed_medium_police.sml]
+val medium_incident_reports = Array [Object #,Object #,Object #,...] : json
+val it = () : unit
+val it = () : unit
+val it = () : unit
+[autoloading]
+[autoloading done]
+hw2.sml:156.6-158.14 Warning: match nonexhaustive
+          Object ls :: ls' => ...
+          nil => ...
+  
+hw2.sml:107.29 Warning: calling polyEqual
+val make_silly_json = fn : int -> json
+val assoc = fn : ''a * (''a * 'b) list -> 'b option
+val dot = fn : json * string -> json option
+val one_fields = fn : json -> string list
+val no_repeats = fn : string list -> bool
+val recursive_no_field_repeats = fn : json -> bool
+val count_occurences = fn : string list * exn -> (string * int) list
+val it = () : unit
+val it = () : unit
+val it = () : unit
+val it = () : unit
+val it = () : unit
+hw2.test.sml:43.14-43.31 Error: unbound variable or constructor: count_occurrences
+hw2.test.sml:45.14-45.31 Error: unbound variable or constructor: count_occurrences
+
+uncaught exception Error
+  raised at: ../compiler/TopLevel/interact/evalloop.sml:66.19-66.27
+             ../compiler/TopLevel/interact/evalloop.sml:44.55
+             ../compiler/TopLevel/interact/evalloop.sml:292.17-292.20
+- 
+
+Process sml finished
+Standard ML of New Jersey v110.79 [built: Mon Apr 22 10:14:55 2024]
+- use "hw2.test.sml";
+[opening hw2.test.sml]
+[opening hw2.sml]
+[autoloading]
+[library $SMLNJ-BASIS/basis.cm is stable]
+[library $SMLNJ-BASIS/(basis.cm):basis-common.cm is stable]
+[library $SMLNJ-LIB/Util/smlnj-lib.cm is stable]
+[autoloading done]
+datatype json
+  = Array of json list
+  | False
+  | Null
+  | Num of real
+  | Object of (string * json) list
+  | String of string
+  | True
+val json_pi = Num 3.14159 : json
+val json_hello = String "hello" : json
+val json_false = False : json
+val json_array = Array [Num 1.0,String "world",Null] : json
+val json_obj = Object [("foo",Num 3.14159),("bar",Array [#,#,#]),("ok",True)]
+  : json
+val dedup = fn : string list -> string list
+val strcmp = fn : string * string -> order
+val int_to_real = fn : int -> real
+val real_abs = fn : real -> real
+val real_to_string = fn : real -> string
+val real_is_negative = fn : real -> bool
+[autoloading]
+[library $smlnj/compiler/current.cm is stable]
+[library $smlnj/compiler/x86.cm is stable]
+[library $smlnj/viscomp/core.cm is stable]
+[library $smlnj/viscomp/basics.cm is stable]
+[library $smlnj/viscomp/elabdata.cm is stable]
+[library $smlnj/viscomp/elaborate.cm is stable]
+[library $smlnj/MLRISC/Lib.cm is stable]
+[library $SMLNJ-MLRISC/Lib.cm is stable]
+[library $smlnj/smlnj-lib/pp-lib.cm is stable]
+[library $SMLNJ-LIB/PP/pp-lib.cm is stable]
+[library $html-lib.cm(=$SMLNJ-LIB/HTML)/html-lib.cm is stable]
+[library $smlnj/viscomp/debugprof.cm is stable]
+[library $smlnj/MLRISC/Control.cm is stable]
+[library $SMLNJ-MLRISC/Control.cm is stable]
+[library $controls-lib.cm(=$SMLNJ-LIB/Controls)/controls-lib.cm is stable]
+[library $smlnj/smlnj-lib/controls-lib.cm is stable]
+[autoloading done]
+val it = () : unit
+val it = () : unit
+[opening parsed_small_police.sml]
+val small_incident_reports = Array [Object #,Object #,Object #,...] : json
+val it = () : unit
+[opening parsed_medium_police.sml]
+val medium_incident_reports = Array [Object #,Object #,Object #,...] : json
+val it = () : unit
+val it = () : unit
+val it = () : unit
+[autoloading]
+[autoloading done]
+hw2.sml:156.6-158.14 Warning: match nonexhaustive
+          Object ls :: ls' => ...
+          nil => ...
+  
+hw2.sml:107.29 Warning: calling polyEqual
+val make_silly_json = fn : int -> json
+val assoc = fn : ''a * (''a * 'b) list -> 'b option
+val dot = fn : json * string -> json option
+val one_fields = fn : json -> string list
+val no_repeats = fn : string list -> bool
+val recursive_no_field_repeats = fn : json -> bool
+val count_occurrences = fn : string list * exn -> (string * int) list
+val it = () : unit
+val it = () : unit
+val it = () : unit
+val it = () : unit
+val it = () : unit
+hw2.test.sml:25.31 Warning: calling polyEqual
+val epsilon = 0.0001 : real
+val check_real = fn : real * real -> bool
+val test1 = true : bool
+val test2 = true : bool
+val test20 = true : bool
+val test21 = true : bool
+val test3 = true : bool
+val test4 = true : bool
+val test5 = true : bool
+val nest =
+  Array
+    [Object [],
+     Object [("a",True),("b",Object [("foo",True),("foo",True)]),("c",True)],
+     Object []] : json
+val test6 = true : bool
+val test7a = false : bool
+val test7b = true : bool
+val it = () : unit
+- 
+
+Process sml finished
+Standard ML of New Jersey v110.79 [built: Mon Apr 22 10:14:55 2024]
+- use "hw2.test.sml";
+[opening hw2.test.sml]
+[opening hw2.sml]
+[autoloading]
+[library $SMLNJ-BASIS/basis.cm is stable]
+[library $SMLNJ-BASIS/(basis.cm):basis-common.cm is stable]
+[library $SMLNJ-LIB/Util/smlnj-lib.cm is stable]
+[autoloading done]
+datatype json
+  = Array of json list
+  | False
+  | Null
+  | Num of real
+  | Object of (string * json) list
+  | String of string
+  | True
+val json_pi = Num 3.14159 : json
+val json_hello = String "hello" : json
+val json_false = False : json
+val json_array = Array [Num 1.0,String "world",Null] : json
+val json_obj = Object [("foo",Num 3.14159),("bar",Array [#,#,#]),("ok",True)]
+  : json
+val dedup = fn : string list -> string list
+val strcmp = fn : string * string -> order
+val int_to_real = fn : int -> real
+val real_abs = fn : real -> real
+val real_to_string = fn : real -> string
+val real_is_negative = fn : real -> bool
+[autoloading]
+[library $smlnj/compiler/current.cm is stable]
+[library $smlnj/compiler/x86.cm is stable]
+[library $smlnj/viscomp/core.cm is stable]
+[library $smlnj/viscomp/basics.cm is stable]
+[library $smlnj/viscomp/elabdata.cm is stable]
+[library $smlnj/viscomp/elaborate.cm is stable]
+[library $smlnj/MLRISC/Lib.cm is stable]
+[library $SMLNJ-MLRISC/Lib.cm is stable]
+[library $smlnj/smlnj-lib/pp-lib.cm is stable]
+[library $SMLNJ-LIB/PP/pp-lib.cm is stable]
+[library $html-lib.cm(=$SMLNJ-LIB/HTML)/html-lib.cm is stable]
+[library $smlnj/viscomp/debugprof.cm is stable]
+[library $smlnj/MLRISC/Control.cm is stable]
+[library $SMLNJ-MLRISC/Control.cm is stable]
+[library $controls-lib.cm(=$SMLNJ-LIB/Controls)/controls-lib.cm is stable]
+[library $smlnj/smlnj-lib/controls-lib.cm is stable]
+[autoloading done]
+val it = () : unit
+val it = () : unit
+[opening parsed_small_police.sml]
+val small_incident_reports = Array [Object #,Object #,Object #,...] : json
+val it = () : unit
+[opening parsed_medium_police.sml]
+val medium_incident_reports = Array [Object #,Object #,Object #,...] : json
+val it = () : unit
+val it = () : unit
+val it = () : unit
+[autoloading]
+[autoloading done]
+hw2.sml:156.6-158.14 Warning: match nonexhaustive
+          Object ls :: ls' => ...
+          nil => ...
+  
+hw2.sml:107.29 Warning: calling polyEqual
+val make_silly_json = fn : int -> json
+val assoc = fn : ''a * (''a * 'b) list -> 'b option
+val dot = fn : json * string -> json option
+val one_fields = fn : json -> string list
+val no_repeats = fn : string list -> bool
+val recursive_no_field_repeats = fn : json -> bool
+val count_occurrences = fn : string list * exn -> (string * int) list
+val it = () : unit
+val it = () : unit
+val it = () : unit
+val it = () : unit
+val it = () : unit
+hw2.test.sml:25.31 Warning: calling polyEqual
+val epsilon = 0.0001 : real
+val check_real = fn : real * real -> bool
+val test1 = true : bool
+val test2 = true : bool
+val test20 = true : bool
+val test21 = true : bool
+val test3 = true : bool
+val test4 = true : bool
+val test5 = true : bool
+val nest =
+  Array
+    [Object [],
+     Object [("a",True),("b",Object [("foo",True),("foo",True)]),("c",True)],
+     Object []] : json
+val test6 = true : bool
+val test7a = [("b",1),("a",1)] : (string * int) list
+val test7b = true : bool
+val it = () : unit
+- 
+
+Process sml finished
+Standard ML of New Jersey v110.79 [built: Mon Apr 22 10:14:55 2024]
+- use "hw2.test.sml";
+[opening hw2.test.sml]
+[opening hw2.sml]
+[autoloading]
+[library $SMLNJ-BASIS/basis.cm is stable]
+[library $SMLNJ-BASIS/(basis.cm):basis-common.cm is stable]
+[library $SMLNJ-LIB/Util/smlnj-lib.cm is stable]
+[autoloading done]
+datatype json
+  = Array of json list
+  | False
+  | Null
+  | Num of real
+  | Object of (string * json) list
+  | String of string
+  | True
+val json_pi = Num 3.14159 : json
+val json_hello = String "hello" : json
+val json_false = False : json
+val json_array = Array [Num 1.0,String "world",Null] : json
+val json_obj = Object [("foo",Num 3.14159),("bar",Array [#,#,#]),("ok",True)]
+  : json
+val dedup = fn : string list -> string list
+val strcmp = fn : string * string -> order
+val int_to_real = fn : int -> real
+val real_abs = fn : real -> real
+val real_to_string = fn : real -> string
+val real_is_negative = fn : real -> bool
+[autoloading]
+[library $smlnj/compiler/current.cm is stable]
+[library $smlnj/compiler/x86.cm is stable]
+[library $smlnj/viscomp/core.cm is stable]
+[library $smlnj/viscomp/basics.cm is stable]
+[library $smlnj/viscomp/elabdata.cm is stable]
+[library $smlnj/viscomp/elaborate.cm is stable]
+[library $smlnj/MLRISC/Lib.cm is stable]
+[library $SMLNJ-MLRISC/Lib.cm is stable]
+[library $smlnj/smlnj-lib/pp-lib.cm is stable]
+[library $SMLNJ-LIB/PP/pp-lib.cm is stable]
+[library $html-lib.cm(=$SMLNJ-LIB/HTML)/html-lib.cm is stable]
+[library $smlnj/viscomp/debugprof.cm is stable]
+[library $smlnj/MLRISC/Control.cm is stable]
+[library $SMLNJ-MLRISC/Control.cm is stable]
+[library $controls-lib.cm(=$SMLNJ-LIB/Controls)/controls-lib.cm is stable]
+[library $smlnj/smlnj-lib/controls-lib.cm is stable]
+[autoloading done]
+val it = () : unit
+val it = () : unit
+[opening parsed_small_police.sml]
+val small_incident_reports = Array [Object #,Object #,Object #,...] : json
+val it = () : unit
+[opening parsed_medium_police.sml]
+val medium_incident_reports = Array [Object #,Object #,Object #,...] : json
+val it = () : unit
+val it = () : unit
+val it = () : unit
+[autoloading]
+[autoloading done]
+hw2.sml:156.6-158.14 Warning: match nonexhaustive
+          Object ls :: ls' => ...
+          nil => ...
+  
+hw2.sml:107.29 Warning: calling polyEqual
+val make_silly_json = fn : int -> json
+val assoc = fn : ''a * (''a * 'b) list -> 'b option
+val dot = fn : json * string -> json option
+val one_fields = fn : json -> string list
+val no_repeats = fn : string list -> bool
+val recursive_no_field_repeats = fn : json -> bool
+val count_occurrences = fn : string list * exn -> (string * int) list
+val it = () : unit
+val it = () : unit
+val it = () : unit
+val it = () : unit
+val it = () : unit
+hw2.test.sml:25.31 Warning: calling polyEqual
+val epsilon = 0.0001 : real
+val check_real = fn : real * real -> bool
+val test1 = true : bool
+val test2 = true : bool
+val test20 = true : bool
+val test21 = true : bool
+val test3 = true : bool
+val test4 = true : bool
+val test5 = true : bool
+val nest =
+  Array
+    [Object [],
+     Object [("a",True),("b",Object [("foo",True),("foo",True)]),("c",True)],
+     Object []] : json
+val test6 = true : bool
+val test7a = [("b",1),("a",1)] : (string * int) list
+val test7b = true : bool
+val it = () : unit
+- 

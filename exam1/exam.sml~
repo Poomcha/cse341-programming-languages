@@ -1,0 +1,31 @@
+(*This problem uses this datatype binding for trees where all the data is at the leaves and
+   each leaf can hold an int or a string.*)
+
+datatype tree = I of int | S of string | N of tree * tree;
+
+(*(a) Give an example of a value of type tree that contains exactly three ints and zero strings.*)
+val tree = (1, (2, 6));							 
+
+(*(b) Define a function sum of type tree -> int that computes the sum of all the ints contained in the
+tree (ignoring any strings).*)
+fun sum tree =
+    let
+	fun sum_helper tree acc =
+	    case tree of
+		I(i) => acc += i 
+	      | S => acc
+	      | N(t1, t2) => sum_helper(t1, sum_helper(t2, acc))
+    in
+	sum_helper(tree, 0)
+    end
+
+(*(c) Define a function stringify of type tree -> tree that returns a result that is like its argument
+except everywhere the argument has some I i, the result has a S s where s is the string representation of i.
+For example, stringify (N(I 3, S "hi")) = N(S "3", S "hi"). Use library function Int.toString of type int -> string,
+which returns the string representation of its argument.*)
+
+(*(d) Define a function intify of type tree -> tree that returns a result that is like its argument except everywhere the argument has some S s and the s is the string representation
+of a number, the result has an I i where s is the string representation of i. For example,
+intify (N(I 3, S "hi")) = N(I 3, S "hi") and intify (N(S "3", S "hi")) = N(I 3, S "hi").
+Use library function Int.fromString of type string -> int option, which returns an option
+containing the number represented by the string or NONE if the string does not represent a number.*)

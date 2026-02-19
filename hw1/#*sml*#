@@ -1,0 +1,280 @@
+Standard ML of New Jersey v110.79 [built: Mon Apr 22 10:14:55 2024]
+- use "hw1.sml";
+[opening hw1.sml]
+hw1.sml:36.5 Error: syntax error: inserting  END
+
+uncaught exception Compile [Compile: "syntax error"]
+  raised at: ../compiler/Parse/main/smlfile.sml:15.24-15.46
+             ../compiler/TopLevel/interact/evalloop.sml:44.55
+             ../compiler/TopLevel/interact/evalloop.sml:292.17-292.20
+- 
+
+Process sml finished
+Standard ML of New Jersey v110.79 [built: Mon Apr 22 10:14:55 2024]
+- use "hw1.sml";
+[opening hw1.sml]
+hw1.sml:25.35-25.39 Error: type constructor list given 0 arguments, wants 1
+hw1.sml:32.35-32.48 Error: unbound variable or constructor: days_in_month
+hw1.sml:34.29-34.36 Error: unbound variable or constructor: is_leap
+hw1.sml:26.9-26.21 Error: operator and operand don't agree [tycon mismatch]
+  operator domain: 'Z list
+  operand:         int * [E]
+  in expression:
+    hd list
+hw1.sml:26.29-26.38 Error: operator and operand don't agree [tycon mismatch]
+  operator domain: 'Z list
+  operand:         int * [E]
+  in expression:
+    null list
+hw1.sml:29.17-29.24 Error: operator and operand don't agree [tycon mismatch]
+  operator domain: 'Z list
+  operand:         int * [E]
+  in expression:
+    hd list
+hw1.sml:30.25-30.45 Error: operator and operand don't agree [tycon mismatch]
+  operator domain: 'Z list
+  operand:         int * [E]
+  in expression:
+    tl list
+hw1.sml:34.6-35.15 Error: types of if branches do not agree [overload conflict]
+  then branch: [+ ty]
+  else branch: [+ ty] option
+  in expression:
+    if isSome days
+    then if (<errorvar> year) andalso (month = 2)
+         then valOf days + 1
+         else valOf days
+    else days
+hw1.sml:46.2-46.13 Error: operator and operand don't agree [overload conflict]
+  operator domain: int option * int option
+  operand:         int option * [int ty]
+  in expression:
+    test_1 = 28
+hw1.sml:46.22-46.33 Error: operator and operand don't agree [overload conflict]
+  operator domain: int option * int option
+  operand:         int option * [int ty]
+  in expression:
+    test_2 = 29
+hw1.sml:46.42-46.53 Error: operator and operand don't agree [overload conflict]
+  operator domain: int option * int option
+  operand:         int option * [int ty]
+  in expression:
+    test_3 = 30
+hw1.sml:53.101-53.153 Error: operator and operand don't agree [tycon mismatch]
+  operator domain: int * int
+  operand:         int * int option
+  in expression:
+    (fn {1=<pat>,...} => 1) date <=
+      get_days_in_month ((fn <rule>) date,(fn <rule>) date)
+
+uncaught exception Error
+  raised at: ../compiler/TopLevel/interact/evalloop.sml:66.19-66.27
+             ../compiler/TopLevel/interact/evalloop.sml:44.55
+             ../compiler/TopLevel/interact/evalloop.sml:292.17-292.20
+- 
+
+Process sml finished
+Standard ML of New Jersey v110.79 [built: Mon Apr 22 10:14:55 2024]
+- use "hw1.sml";
+[opening hw1.sml]
+hw1.sml:32.35-32.48 Error: unbound variable or constructor: days_in_month
+hw1.sml:34.29-34.36 Error: unbound variable or constructor: is_leap
+hw1.sml:26.9-26.21 Error: operator and operand don't agree [tycon mismatch]
+  operator domain: int * int
+  operand:         int * 'Z list
+  in expression:
+    hd list = nil
+hw1.sml:34.6-35.15 Error: types of if branches do not agree [overload conflict]
+  then branch: [+ ty]
+  else branch: [+ ty] option
+  in expression:
+    if isSome days
+    then if (<errorvar> year) andalso (month = 2)
+         then valOf days + 1
+         else valOf days
+    else days
+hw1.sml:46.2-46.13 Error: operator and operand don't agree [overload conflict]
+  operator domain: int option * int option
+  operand:         int option * [int ty]
+  in expression:
+    test_1 = 28
+hw1.sml:46.22-46.33 Error: operator and operand don't agree [overload conflict]
+  operator domain: int option * int option
+  operand:         int option * [int ty]
+  in expression:
+    test_2 = 29
+hw1.sml:46.42-46.53 Error: operator and operand don't agree [overload conflict]
+  operator domain: int option * int option  operand:         int option * [int ty]
+  in expression:
+    test_3 = 30
+hw1.sml:53.101-53.153 Error: operator and operand don't agree [tycon mismatch]
+  operator domain: int * int
+  operand:         int * int option
+  in expression:
+    (fn {1=<pat>,...} => 1) date <=
+      get_days_in_month ((fn <rule>) date,(fn <rule>) date)
+
+uncaught exception Error
+  raised at: ../compiler/TopLevel/interact/evalloop.sml:66.19-66.27
+             ../compiler/TopLevel/interact/evalloop.sml:44.55
+             ../compiler/TopLevel/interact/evalloop.sml:292.17-292.20
+- 
+
+Process sml finished
+Standard ML of New Jersey v110.79 [built: Mon Apr 22 10:14:55 2024]
+- use "hw1.sml";
+[opening hw1.sml]
+hw1.sml:26.9-26.21 Error: operator and operand don't agree [tycon mismatch]
+  operator domain: int * int
+  operand:         int * 'Z list
+  in expression:
+    hd list = nil
+hw1.sml:32.10-32.57 Error: operator and operand don't agree [tycon mismatch]
+  operator domain: int * int
+  operand:         [int ty] list * int
+  in expression:
+    get_days_in_month (days_in_months,month)
+hw1.sml:46.62-46.75 Error: operator and operand don't agree [tycon mismatch]
+  operator domain: int * int
+  operand:         int * 'Z option
+  in expression:
+    test_4 = NONE
+
+uncaught exception Error
+  raised at: ../compiler/TopLevel/interact/evalloop.sml:66.19-66.27
+             ../compiler/TopLevel/interact/evalloop.sml:44.55
+             ../compiler/TopLevel/interact/evalloop.sml:292.17-292.20
+- 
+
+Process sml finished
+Standard ML of New Jersey v110.79 [built: Mon Apr 22 10:14:55 2024]
+- use "hw1.sml";
+[opening hw1.sml]
+hw1.sml:26.9-26.28 Error: operator and operand don't agree [tycon mismatch]
+  operator domain: 'Z option
+  operand:         int
+  in expression:
+    valOf (hd list)
+hw1.sml:32.10-32.57 Error: operator and operand don't agree [tycon mismatch]
+  operator domain: int * int
+  operand:         [int ty] list * int
+  in expression:
+    get_days_in_month (days_in_months,month)
+hw1.sml:46.62-46.75 Error: operator and operand don't agree [tycon mismatch]
+  operator domain: int * int
+  operand:         int * 'Z option
+  in expression:
+    test_4 = NONE
+
+uncaught exception Error
+  raised at: ../compiler/TopLevel/interact/evalloop.sml:66.19-66.27
+             ../compiler/TopLevel/interact/evalloop.sml:44.55
+             ../compiler/TopLevel/interact/evalloop.sml:292.17-292.20
+- 
+
+Process sml finished
+Standard ML of New Jersey v110.79 [built: Mon Apr 22 10:14:55 2024]
+- use "hw1.sml";
+[opening hw1.sml]
+hw1.sml:26.9-26.21 Error: operator and operand don't agree [tycon mismatch]
+  operator domain: int * int
+  operand:         int * 'Z list
+  in expression:
+    hd list = nil
+hw1.sml:32.10-32.57 Error: operator and operand don't agree [tycon mismatch]
+  operator domain: int * int
+  operand:         [int ty] list * int
+  in expression:
+    get_days_in_month (days_in_months,month)
+hw1.sml:45.62-45.75 Error: operator and operand don't agree [tycon mismatch]
+  operator domain: int * int
+  operand:         int * 'Z option
+  in expression:
+    test_4 = NONE
+
+uncaught exception Error
+  raised at: ../compiler/TopLevel/interact/evalloop.sml:66.19-66.27
+             ../compiler/TopLevel/interact/evalloop.sml:44.55
+             ../compiler/TopLevel/interact/evalloop.sml:292.17-292.20
+- 
+
+Process sml finished
+Standard ML of New Jersey v110.79 [built: Mon Apr 22 10:14:55 2024]
+- use "hw1.sml";
+[opening hw1.sml]
+hw1.sml:26.9-26.21 Error: operator and operand don't agree [tycon mismatch]
+  operator domain: int * int
+  operand:         int * 'Z list
+  in expression:
+    hd list = nil
+hw1.sml:32.10-32.57 Error: operator and operand don't agree [tycon mismatch]
+  operator domain: int * int
+  operand:         [int ty] list * int
+  in expression:
+    get_days_in_month (days_in_months,month)
+
+uncaught exception Error
+  raised at: ../compiler/TopLevel/interact/evalloop.sml:66.19-66.27
+             ../compiler/TopLevel/interact/evalloop.sml:44.55
+             ../compiler/TopLevel/interact/evalloop.sml:292.17-292.20
+- 
+
+Process sml finished
+Standard ML of New Jersey v110.79 [built: Mon Apr 22 10:14:55 2024]
+- use "hw1.sml";
+[opening hw1.sml]
+hw1.sml:26.9-26.21 Error: operator and operand don't agree [tycon mismatch]
+  operator domain: int * int
+  operand:         int * 'Z list
+  in expression:
+    hd list = nil
+
+uncaught exception Error
+  raised at: ../compiler/TopLevel/interact/evalloop.sml:66.19-66.27
+             ../compiler/TopLevel/interact/evalloop.sml:44.55
+             ../compiler/TopLevel/interact/evalloop.sml:292.17-292.20
+- 
+
+Process sml finished
+Standard ML of New Jersey v110.79 [built: Mon Apr 22 10:14:55 2024]
+- use "hw1.sml";
+[opening hw1.sml]
+hw1.sml:26.10-26.22 Error: operator and operand don't agree [tycon mismatch]
+  operator domain: int * int
+  operand:         int * 'Z list
+  in expression:
+    hd list = nil
+
+uncaught exception Error
+  raised at: ../compiler/TopLevel/interact/evalloop.sml:66.19-66.27
+             ../compiler/TopLevel/interact/evalloop.sml:44.55
+             ../compiler/TopLevel/interact/evalloop.sml:292.17-292.20
+- 
+
+Process sml finished
+Standard ML of New Jersey v110.79 [built: Mon Apr 22 10:14:55 2024]
+- use "hw1.sml";
+[opening hw1.sml]
+
+uncaught exception Option
+  raised at: smlnj/init/pre-perv.sml:21.28-21.34
+- 
+
+Process sml finished
+Standard ML of New Jersey v110.79 [built: Mon Apr 22 10:14:55 2024]
+- use "hw1.sml";
+[opening hw1.sml]
+val is_leap_year = fn : int -> bool
+val test_is_leap_year = fn : unit -> bool
+val res_test_is_leap_year = true : bool
+val get_days_in_month = fn : int * int -> int
+val test_get_days_in_month = fn : unit -> bool
+val res_test_get_days_in_month = true : bool
+val is_valid_date = fn : int * int * int -> bool
+val test_is_valid_date = fn : unit -> bool
+val res_test_is_valid_date = true : bool
+val date_to_day_of_year = fn : int * int * int -> int
+val is_older = fn : (int * int * int) * (int * int * int) -> bool
+val test_is_older = fn : unit -> bool
+val it = () : unit
+- 

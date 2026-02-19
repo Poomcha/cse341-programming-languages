@@ -1,0 +1,12 @@
+Standard ML of New Jersey v110.79 [built: Mon Apr 22 10:14:55 2024]
+- use "hw1.sml";
+[opening hw1.sml]
+hw1.sml:36.5 Error: syntax error: inserting  END
+
+uncaught exception Compile [Compile: "syntax error"]
+  raised at: ../compiler/Parse/main/smlfile.sml:15.24-15.46
+             ../compiler/TopLevel/interact/evalloop.sml:44.55
+             ../compiler/TopLevel/interact/evalloop.sml:292.17-292.20
+- 
+
+Process sml finished

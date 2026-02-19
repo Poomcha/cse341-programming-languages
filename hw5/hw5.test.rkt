@@ -168,7 +168,7 @@
     (fun-challenge "fact" "n" (ifnz (isgreater (var "n") (int 0))
                                      (call (var "fact") (add (var "n") (int -1)))
                                      (var "acc"))
-               (set "fact" "acc"))
+               (set "acc"))
     "Fonction récursive avec variables libres")
    ))
 (require rackunit/text-ui)
